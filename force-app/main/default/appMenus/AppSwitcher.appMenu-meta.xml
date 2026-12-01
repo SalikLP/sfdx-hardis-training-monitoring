@@ -129,6 +129,10 @@
         <type>CustomApplication</type>
     </appMenuItems>
     <appMenuItems>
+        <name>standard__ScaleTestApp</name>
+        <type>CustomApplication</type>
+    </appMenuItems>
+    <appMenuItems>
         <name>Helios_Delivery</name>
         <type>CustomApplication</type>
     </appMenuItems>

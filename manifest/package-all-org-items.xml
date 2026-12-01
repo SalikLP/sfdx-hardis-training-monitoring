@@ -191,6 +191,7 @@
         <members>standard__Sales</members>
         <members>standard__SalesCloudMobile</members>
         <members>standard__SalesforceCMS</members>
+        <members>standard__ScaleTestApp</members>
         <members>standard__Service</members>
         <members>standard__ServiceConsole</members>
         <members>standard__Shield</members>
