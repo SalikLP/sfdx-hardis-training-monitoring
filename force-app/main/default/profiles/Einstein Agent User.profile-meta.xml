@@ -4691,6 +4691,10 @@
         <visibility>Hidden</visibility>
     </tabVisibilities>
     <tabVisibilities>
+        <tab>standard-Tags</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+    <tabVisibilities>
         <tab>standard-TestSuite</tab>
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
