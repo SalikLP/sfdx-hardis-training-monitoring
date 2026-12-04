@@ -9,7 +9,7 @@ Contains the entire list of metadatas that are present in the monitored org (not
 
 <div id="jstree-container"></div>
 
-Metadatas: 2202
+Metadatas: 2201
 
 <details><summary>ApexClass (111)</summary>
 
@@ -335,7 +335,7 @@ Metadatas: 2202
 
 </details>
 
-<details><summary>CustomObject (400)</summary>
+<details><summary>CustomObject (398)</summary>
 
 
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">Account</a><br/>
@@ -454,9 +454,6 @@ Metadatas: 2202
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataCommCapActvTarget</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataCommunicationCap</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataGraph</a><br/>
-  • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataGuidance</a><br/>
-  • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataGuidanceStep</a><br/>
-  • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataGuidanceStepGroup</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataHarmonizedUserFdbk</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataKitDeploymentLog</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DataKnowledgeRsrchRpt</a><br/>
@@ -482,6 +479,7 @@ Metadatas: 2202
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DevopsEnvDeployment</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DevopsEnvDeploymentMbr</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DevopsEnvironment</a><br/>
+  • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DevopsManifest</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DevopsPipeline</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DevopsPipelineEnvironment</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/ObjectManager//Details/view" target="_blank">DevopsPipelineStage</a><br/>
@@ -2231,7 +2229,7 @@ Metadatas: 2202
 
 </details>
 
-<details><summary>SharingRules (213)</summary>
+<details><summary>SharingRules (214)</summary>
 
 
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/SharingRules/home" target="_blank">Account</a><br/>
@@ -2315,6 +2313,7 @@ Metadatas: 2202
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/SharingRules/home" target="_blank">DeliveryEstimationSetup</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/SharingRules/home" target="_blank">DevopsActivityLog</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/SharingRules/home" target="_blank">DevopsEnvironment</a><br/>
+  • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/SharingRules/home" target="_blank">DevopsManifest</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/SharingRules/home" target="_blank">DevopsPipeline</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/SharingRules/home" target="_blank">DevopsPipelineStageTrigger</a><br/>
   • <a href="https://orgfarm-42750320ff-dev-ed.develop.my.salesforce.com/lightning/setup/SharingRules/home" target="_blank">DevopsProject</a><br/>

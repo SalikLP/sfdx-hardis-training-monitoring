@@ -1331,6 +1331,7 @@
         <members>DeliveryEstimationSetup</members>
         <members>DevopsActivityLog</members>
         <members>DevopsEnvironment</members>
+        <members>DevopsManifest</members>
         <members>DevopsPipeline</members>
         <members>DevopsPipelineStageTrigger</members>
         <members>DevopsProject</members>

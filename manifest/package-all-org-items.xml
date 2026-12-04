@@ -396,9 +396,6 @@
         <members>DataCommCapActvTarget</members>
         <members>DataCommunicationCap</members>
         <members>DataGraph</members>
-        <members>DataGuidance</members>
-        <members>DataGuidanceStep</members>
-        <members>DataGuidanceStepGroup</members>
         <members>DataHarmonizedUserFdbk</members>
         <members>DataKitDeploymentLog</members>
         <members>DataKnowledgeRsrchRpt</members>
@@ -424,6 +421,7 @@
         <members>DevopsEnvDeployment</members>
         <members>DevopsEnvDeploymentMbr</members>
         <members>DevopsEnvironment</members>
+        <members>DevopsManifest</members>
         <members>DevopsPipeline</members>
         <members>DevopsPipelineEnvironment</members>
         <members>DevopsPipelineStage</members>
@@ -2113,6 +2111,7 @@
         <members>DeliveryEstimationSetup</members>
         <members>DevopsActivityLog</members>
         <members>DevopsEnvironment</members>
+        <members>DevopsManifest</members>
         <members>DevopsPipeline</members>
         <members>DevopsPipelineStageTrigger</members>
         <members>DevopsProject</members>

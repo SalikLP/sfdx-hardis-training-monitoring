@@ -3091,10 +3091,6 @@
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
     <tabVisibilities>
-        <tab>standard-Agents</tab>
-        <visibility>DefaultOn</visibility>
-    </tabVisibilities>
-    <tabVisibilities>
         <tab>standard-AiSkill</tab>
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
