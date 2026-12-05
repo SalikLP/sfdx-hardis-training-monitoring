@@ -5158,6 +5158,10 @@
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
     <tabVisibilities>
+        <tab>standard-AgentContextEngine</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+    <tabVisibilities>
         <tab>standard-AgentforceAnalytics</tab>
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
