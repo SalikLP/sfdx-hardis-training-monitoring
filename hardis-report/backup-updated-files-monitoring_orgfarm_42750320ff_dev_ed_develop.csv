@@ -2,4 +2,3 @@ File,ChangeType,FileHuman,WorkingDir,PrevName,severity,severityIcon
 cleanDataServices/DataCloudGeoLocation.cleanDataService-meta.xml," ",CleanDataService DataCloudGeoLocation,M,,log,📰
 lwc/protoSetupPreviewDialog/protoSetupPreviewDialog.html," ",LightningComponentBundle protoSetupPreviewDialog/protoSetupPreviewDialog.html,M,,log,📰
 lwc/protoSetupPreviewDialog/protoSetupPreviewDialog.js," ",LightningComponentBundle protoSetupPreviewDialog/protoSetupPreviewDialog.js,M,,log,📰
-settings/AgentforceForDevelopers.settings-meta.xml," ",Settings AgentforceForDevelopers,M,,log,📰
