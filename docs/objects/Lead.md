@@ -85,14 +85,14 @@ classDef mainObject fill:#FFB3B3,stroke:#A94442,stroke-width:4px,rx:14px,ry:14px
 
 | Apex Class | Type |
 | :----      | :--: | 
-| BoardBucketFieldTest | Test |
-| BoardChartQueryBucketTest | Test |
-| BoardChartQueryReferenceLineTest | Test |
-| BoardChartQueryTest | Test |
-| BoardConditionTest | Test |
-| BoardDataProviderRowsTest | Test |
-| BoardQueryServiceTableBucketGroupTest | Test |
-| BoardQueryServiceTableBucketTest | Test |
+| [BoardBucketFieldTest](../apex/BoardBucketFieldTest.md) | Test |
+| [BoardChartQueryBucketTest](../apex/BoardChartQueryBucketTest.md) | Test |
+| [BoardChartQueryReferenceLineTest](../apex/BoardChartQueryReferenceLineTest.md) | Test |
+| [BoardChartQueryTest](../apex/BoardChartQueryTest.md) | Test |
+| [BoardConditionTest](../apex/BoardConditionTest.md) | Test |
+| [BoardDataProviderRowsTest](../apex/BoardDataProviderRowsTest.md) | Test |
+| [BoardQueryServiceTableBucketGroupTest](../apex/BoardQueryServiceTableBucketGroupTest.md) | Test |
+| [BoardQueryServiceTableBucketTest](../apex/BoardQueryServiceTableBucketTest.md) | Test |
 
 
 

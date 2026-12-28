@@ -11,31 +11,61 @@ Object access means `isAccessible() && isQueryable()` ; field access means FLS r
 ## Class Diagram
 
 ```mermaid
-graph TD
+graph LR
   BoardDescribe["BoardDescribe"]:::mainApexClass
   click BoardDescribe "../BoardDescribe/"
   BoardErrors["BoardErrors"]:::apexClass
   click BoardErrors "../BoardErrors/"
+  BoardCrossObjectMeasures["BoardCrossObjectMeasures"]:::apexClass
+  click BoardCrossObjectMeasures "../BoardCrossObjectMeasures/"
+  BoardDataProviderRows["BoardDataProviderRows"]:::apexClass
+  click BoardDataProviderRows "../BoardDataProviderRows/"
+  BoardForecastingQuota["BoardForecastingQuota"]:::apexClass
+  click BoardForecastingQuota "../BoardForecastingQuota/"
   BoardQueryService["BoardQueryService"]:::apexClass
   click BoardQueryService "../BoardQueryService/"
   BoardSchemaService["BoardSchemaService"]:::apexClass
   click BoardSchemaService "../BoardSchemaService/"
+  BoardTableGroupLevel["BoardTableGroupLevel"]:::apexClass
+  click BoardTableGroupLevel "../BoardTableGroupLevel/"
+  BoardTableQuery["BoardTableQuery"]:::apexClass
+  click BoardTableQuery "../BoardTableQuery/"
 
   BoardDescribe --> BoardErrors
 
+  BoardCrossObjectMeasures --> BoardDescribe
+  BoardDataProviderRows --> BoardDescribe
+  BoardForecastingQuota --> BoardDescribe
   BoardQueryService --> BoardDescribe
   BoardSchemaService --> BoardDescribe
+  BoardTableGroupLevel --> BoardDescribe
+  BoardTableQuery --> BoardDescribe
 
+  BoardCrossObjectMeasures --> BoardErrors
+  BoardCrossObjectMeasures --> BoardForecastingQuota
+  BoardCrossObjectMeasures --> BoardQueryService
+  BoardDataProviderRows --> BoardErrors
+  BoardDataProviderRows --> BoardQueryService
+  BoardForecastingQuota --> BoardCrossObjectMeasures
+  BoardForecastingQuota --> BoardErrors
+  BoardQueryService --> BoardCrossObjectMeasures
+  BoardQueryService --> BoardDataProviderRows
   BoardQueryService --> BoardErrors
+  BoardQueryService --> BoardTableQuery
   BoardSchemaService --> BoardErrors
+  BoardTableGroupLevel --> BoardErrors
+  BoardTableGroupLevel --> BoardQueryService
+  BoardTableGroupLevel --> BoardTableQuery
+  BoardTableQuery --> BoardErrors
+  BoardTableQuery --> BoardQueryService
 
 classDef apexClass fill:#FFF4C2,stroke:#CCAA00,stroke-width:3px,rx:12px,ry:12px,shadow:drop,color:#333;
 classDef apexTestClass fill:#F5F5F5,stroke:#999999,stroke-width:3px,rx:12px,ry:12px,shadow:drop,color:#333;
 classDef mainApexClass fill:#FFB3B3,stroke:#A94442,stroke-width:4px,rx:14px,ry:14px,shadow:drop,color:#333,font-weight:bold;
 
 linkStyle 0 stroke:#4C9F70,stroke-width:4px;
-linkStyle 1,2 stroke:#FF8C00,stroke-width:2px;
-linkStyle 3,4 stroke:#A6A6A6,stroke-width:2px;
+linkStyle 1,2,3,4,5,6,7 stroke:#FF8C00,stroke-width:2px;
+linkStyle 8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24 stroke:#A6A6A6,stroke-width:2px;
 ```
 
 <!-- Apex description -->
@@ -136,6 +166,20 @@ public with sharing class BoardDescribe {
         } catch (Exception invalidId) {
             return null;
         }
+    }
+
+    /**
+     * The first readable name field of `target` (e.g. `Name`, `CaseNumber`), as Reference labels use it; null when
+     * the object has none the user can read.
+     */
+    public static String readableNameField(Schema.DescribeSObjectResult target) {
+        for (Schema.SObjectField candidate : target.fields.getMap().values()) {
+            Schema.DescribeFieldResult candidateDescribe = candidate.getDescribe();
+            if (candidateDescribe.isNameField() && candidateDescribe.isAccessible()) {
+                return candidateDescribe.getName();
+            }
+        }
+        return null;
     }
 
     /** Escapes `\`, `%`, and `_` so the term matches literally inside a `LIKE` pattern. */
@@ -284,6 +328,26 @@ public static Id toId(String rawId)
 
 #### Return Type
 **Id**
+
+---
+
+### `readableNameField(target)`
+
+The first readable name field of `target` (e.g. `Name` , `CaseNumber` ), as Reference labels use it; null when 
+the object has none the user can read.
+
+#### Signature
+```apex
+public static String readableNameField(Schema.DescribeSObjectResult target)
+```
+
+#### Parameters
+| Name | Type | Description |
+|------|------|-------------|
+| target | Schema.DescribeSObjectResult |  |
+
+#### Return Type
+**String**
 
 ---
 

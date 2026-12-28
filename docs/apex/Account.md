@@ -58,6 +58,13 @@
 `CleanStatus`
 
 ---
+### CurrencyIsoCode
+
+**API Name**
+
+`CurrencyIsoCode`
+
+---
 ### Customer Priority
 
 **API Name**

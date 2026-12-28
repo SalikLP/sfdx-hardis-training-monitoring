@@ -90,6 +90,13 @@
 `ContactPhone`
 
 ---
+### CurrencyIsoCode
+
+**API Name**
+
+`CurrencyIsoCode`
+
+---
 ### Description
 
 **API Name**

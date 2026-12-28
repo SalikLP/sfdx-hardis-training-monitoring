@@ -50,6 +50,13 @@
 `CompanyDunsNumber`
 
 ---
+### CurrencyIsoCode
+
+**API Name**
+
+`CurrencyIsoCode`
+
+---
 ### Current Generator(s)
 
 **API Name**

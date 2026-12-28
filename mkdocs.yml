@@ -229,15 +229,108 @@ nav:
   - Code:
       - Apex:
           - All Apex Classes: apex/index.md
+          - BoardAveragePerRecord: apex/BoardAveragePerRecord.md
+          - BoardAveragePerRecordQueryTest: apex/BoardAveragePerRecordQueryTest.md
+          - BoardAveragePerRecordTest: apex/BoardAveragePerRecordTest.md
+          - BoardBucketField: apex/BoardBucketField.md
+          - BoardBucketFieldTest: apex/BoardBucketFieldTest.md
+          - BoardChartEngine: apex/BoardChartEngine.md
+          - BoardChartEngineTest: apex/BoardChartEngineTest.md
+          - BoardChartPanels: apex/BoardChartPanels.md
+          - BoardChartPanelsTest: apex/BoardChartPanelsTest.md
+          - BoardChartPanelTotals: apex/BoardChartPanelTotals.md
+          - BoardChartQuery: apex/BoardChartQuery.md
+          - BoardChartQueryBoardBucketTest: apex/BoardChartQueryBoardBucketTest.md
+          - BoardChartQueryBucketPanelTest: apex/BoardChartQueryBucketPanelTest.md
+          - BoardChartQueryBucketTest: apex/BoardChartQueryBucketTest.md
+          - BoardChartQueryGroupCapTest: apex/BoardChartQueryGroupCapTest.md
+          - BoardChartQueryPanelTest: apex/BoardChartQueryPanelTest.md
+          - BoardChartQueryPanelTotalsTest: apex/BoardChartQueryPanelTotalsTest.md
+          - BoardChartQueryReferenceLineTest: apex/BoardChartQueryReferenceLineTest.md
+          - BoardChartQueryTest: apex/BoardChartQueryTest.md
+          - BoardCondition: apex/BoardCondition.md
+          - BoardConditionTest: apex/BoardConditionTest.md
+          - BoardConditionWholeNumberTest: apex/BoardConditionWholeNumberTest.md
+          - BoardConfigCurrencyTest: apex/BoardConfigCurrencyTest.md
+          - BoardCrossObjectMeasures: apex/BoardCrossObjectMeasures.md
+          - BoardCrossObjectMeasuresTest: apex/BoardCrossObjectMeasuresTest.md
+          - BoardCrossObjectProviderTest: apex/BoardCrossObjectProviderTest.md
+          - BoardCurrencyConverter: apex/BoardCurrencyConverter.md
+          - BoardCurrencyConverterTest: apex/BoardCurrencyConverterTest.md
+          - BoardCurrencyDisplayTest: apex/BoardCurrencyDisplayTest.md
+          - BoardCurrencyRangeFilterTest: apex/BoardCurrencyRangeFilterTest.md
+          - BoardCurrencyTableSummariesTest: apex/BoardCurrencyTableSummariesTest.md
+          - BoardCurrencyTableTest: apex/BoardCurrencyTableTest.md
+          - BoardDataProvider: apex/BoardDataProvider.md
+          - BoardDataProviderCurrencyTest: apex/BoardDataProviderCurrencyTest.md
+          - BoardDataProviderRequest: apex/BoardDataProviderRequest.md
+          - BoardDataProviderResult: apex/BoardDataProviderResult.md
+          - BoardDataProviderRows: apex/BoardDataProviderRows.md
+          - BoardDataProviderRowsTest: apex/BoardDataProviderRowsTest.md
+          - BoardDataProviders: apex/BoardDataProviders.md
+          - BoardDataProvidersTest: apex/BoardDataProvidersTest.md
           - BoardDescribe: apex/BoardDescribe.md
           - BoardErrors: apex/BoardErrors.md
+          - BoardForecastingQuota: apex/BoardForecastingQuota.md
+          - BoardForecastingQuotaTest: apex/BoardForecastingQuotaTest.md
+          - BoardFormula: apex/BoardFormula.md
+          - BoardFormulaContext: apex/BoardFormulaContext.md
+          - BoardFormulaCurrency: apex/BoardFormulaCurrency.md
+          - BoardFormulaCurrencyTest: apex/BoardFormulaCurrencyTest.md
+          - BoardFormulaMeasureQueryTest: apex/BoardFormulaMeasureQueryTest.md
+          - BoardFormulaMeasures: apex/BoardFormulaMeasures.md
+          - BoardFormulaMeasuresTest: apex/BoardFormulaMeasuresTest.md
+          - BoardFormulaTest: apex/BoardFormulaTest.md
+          - BoardMeasureConditionTest: apex/BoardMeasureConditionTest.md
+          - BoardMeasureCurrencyTest: apex/BoardMeasureCurrencyTest.md
+          - BoardMeasureGroups: apex/BoardMeasureGroups.md
+          - BoardMeasureGroupsTest: apex/BoardMeasureGroupsTest.md
+          - BoardMetricQuery: apex/BoardMetricQuery.md
           - BoardQueryService: apex/BoardQueryService.md
+          - BoardQueryServiceBaseFilterTest: apex/BoardQueryServiceBaseFilterTest.md
+          - BoardQueryServiceBucketFilterTest: apex/BoardQueryServiceBucketFilterTest.md
           - BoardQueryServiceChildRowsTest: apex/BoardQueryServiceChildRowsTest.md
+          - BoardQueryServiceCurrencyTest: apex/BoardQueryServiceCurrencyTest.md
+          - BoardQueryServiceEmptyFilledTest: apex/BoardQueryServiceEmptyFilledTest.md
+          - BoardQueryServiceMetricMeasuresTest: apex/BoardQueryServiceMetricMeasuresTest.md
+          - BoardQueryServiceRowActionsTest: apex/BoardQueryServiceRowActionsTest.md
           - BoardQueryServiceSearchTest: apex/BoardQueryServiceSearchTest.md
+          - BoardQueryServiceTableAggregateTest: apex/BoardQueryServiceTableAggregateTest.md
+          - BoardQueryServiceTableBucketGroupTest: apex/BoardQueryServiceTableBucketGroupTest.md
+          - BoardQueryServiceTableBucketTest: apex/BoardQueryServiceTableBucketTest.md
+          - BoardQueryServiceTableGroupBarsTest: apex/BoardQueryServiceTableGroupBarsTest.md
+          - BoardQueryServiceTableGroupingLevelsTest: apex/BoardQueryServiceTableGroupingLevelsTest.md
+          - BoardQueryServiceTableGroupingTest: apex/BoardQueryServiceTableGroupingTest.md
+          - BoardQueryServiceTableGroupSummariesTest: apex/BoardQueryServiceTableGroupSummariesTest.md
           - BoardQueryServiceTableTest: apex/BoardQueryServiceTableTest.md
+          - BoardQueryServiceTableTotalsTest: apex/BoardQueryServiceTableTotalsTest.md
+          - BoardQueryServiceTeamTest: apex/BoardQueryServiceTeamTest.md
           - BoardQueryServiceTest: apex/BoardQueryServiceTest.md
+          - BoardQuotaProvider: apex/BoardQuotaProvider.md
+          - BoardQuotaProviderTest: apex/BoardQuotaProviderTest.md
           - BoardSchemaService: apex/BoardSchemaService.md
           - BoardSchemaServiceTest: apex/BoardSchemaServiceTest.md
+          - BoardTableAggregate: apex/BoardTableAggregate.md
+          - BoardTableAggregateCursor: apex/BoardTableAggregateCursor.md
+          - BoardTableAggregateCursorTest: apex/BoardTableAggregateCursorTest.md
+          - BoardTableAggregateEngine: apex/BoardTableAggregateEngine.md
+          - BoardTableAggregateEngineLevelsTest: apex/BoardTableAggregateEngineLevelsTest.md
+          - BoardTableAggregateEngineTest: apex/BoardTableAggregateEngineTest.md
+          - BoardTableAggregateLevelsTest: apex/BoardTableAggregateLevelsTest.md
+          - BoardTableBucketColumns: apex/BoardTableBucketColumns.md
+          - BoardTableBucketGroup: apex/BoardTableBucketGroup.md
+          - BoardTableCurrency: apex/BoardTableCurrency.md
+          - BoardTableEngine: apex/BoardTableEngine.md
+          - BoardTableEngineTest: apex/BoardTableEngineTest.md
+          - BoardTableGroupBarScales: apex/BoardTableGroupBarScales.md
+          - BoardTableGrouping: apex/BoardTableGrouping.md
+          - BoardTableGroupLevel: apex/BoardTableGroupLevel.md
+          - BoardTableGroupSummaries: apex/BoardTableGroupSummaries.md
+          - BoardTableQuery: apex/BoardTableQuery.md
+          - BoardTableRowLimit: apex/BoardTableRowLimit.md
+          - BoardTableRowLimitGroupedTest: apex/BoardTableRowLimitGroupedTest.md
+          - BoardTeamResolver: apex/BoardTeamResolver.md
+          - BoardTeamResolverTest: apex/BoardTeamResolverTest.md
           - CrewCapacityBatch: apex/CrewCapacityBatch.md
           - CrewCapacityBatchTest: apex/CrewCapacityBatchTest.md
           - CrewSizeBackfillBatch: apex/CrewSizeBackfillBatch.md

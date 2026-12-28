@@ -23,23 +23,30 @@ graph TD
   click BoardDescribe "../BoardDescribe/"
   BoardErrors["BoardErrors"]:::apexClass
   click BoardErrors "../BoardErrors/"
+  BoardTeamResolver["BoardTeamResolver"]:::apexClass
+  click BoardTeamResolver "../BoardTeamResolver/"
+  BoardQueryServiceTeamTest["BoardQueryServiceTeamTest"]:::apexTestClass
+  click BoardQueryServiceTeamTest "../BoardQueryServiceTeamTest/"
   BoardSchemaServiceTest["BoardSchemaServiceTest"]:::apexTestClass
   click BoardSchemaServiceTest "../BoardSchemaServiceTest/"
 
   BoardSchemaService --> BoardDescribe
   BoardSchemaService --> BoardErrors
+  BoardSchemaService --> BoardTeamResolver
 
+  BoardQueryServiceTeamTest --> BoardSchemaService
   BoardSchemaServiceTest --> BoardSchemaService
 
   BoardDescribe --> BoardErrors
+  BoardQueryServiceTeamTest --> BoardErrors
 
 classDef apexClass fill:#FFF4C2,stroke:#CCAA00,stroke-width:3px,rx:12px,ry:12px,shadow:drop,color:#333;
 classDef apexTestClass fill:#F5F5F5,stroke:#999999,stroke-width:3px,rx:12px,ry:12px,shadow:drop,color:#333;
 classDef mainApexClass fill:#FFB3B3,stroke:#A94442,stroke-width:4px,rx:14px,ry:14px,shadow:drop,color:#333,font-weight:bold;
 
-linkStyle 0,1 stroke:#4C9F70,stroke-width:4px;
-linkStyle 2 stroke:#FF8C00,stroke-width:2px;
-linkStyle 3 stroke:#A6A6A6,stroke-width:2px;
+linkStyle 0,1,2 stroke:#4C9F70,stroke-width:4px;
+linkStyle 3,4 stroke:#FF8C00,stroke-width:2px;
+linkStyle 5,6 stroke:#A6A6A6,stroke-width:2px;
 ```
 
 <!-- Apex description -->
@@ -64,6 +71,9 @@ public with sharing class BoardSchemaService {
     /** Max distinct object types `resolveRecordLabels` queries (one SOQL each). */
     @TestVisible
     private static final Integer MAX_LABEL_OBJECT_TYPES = 20;
+    /** Max picked users `findUsersWithoutRole` checks per call. */
+    @TestVisible
+    private static final Integer MAX_TEAM_NOTICE_USERS = 200;
     private static final String ENTITY_TYPE_USER = 'User';
     private static final String ENTITY_TYPE_QUEUE = 'Queue';
     private static final Set<Schema.DisplayType> PICKLIST_TYPES = new Set<Schema.DisplayType>{
@@ -255,6 +265,31 @@ public with sharing class BoardSchemaService {
     }
 
     /**
+     * Lists the org's active Screen Flows the running user can see, sorted by label, for the Table Row action
+     * editor's flow picker. Autolaunched and other non-screen flow types are left out: a Row action opens its flow
+     * on screen.
+     */
+    @AuraEnabled(cacheable=true)
+    public static List<FlowInfo> getScreenFlows(Integer refreshToken) {
+        try {
+            List<FlowInfo> flows = new List<FlowInfo>();
+            for (FlowDefinitionView flow : [
+                SELECT ApiName, Label
+                FROM FlowDefinitionView
+                WHERE ProcessType = 'Flow' AND IsActive = TRUE
+                WITH USER_MODE
+                ORDER BY Label, ApiName
+                LIMIT 2000
+            ]) {
+                flows.add(new FlowInfo(flow.ApiName, flow.Label));
+            }
+            return flows;
+        } catch (Exception failure) {
+            throw BoardErrors.toAuraException(failure);
+        }
+    }
+
+    /**
      * Searches active Users (and optionally Queues) by name in User Mode. A blank term returns the first
      * alphabetical matches. Results are sorted by label.
      */
@@ -288,6 +323,49 @@ public with sharing class BoardSchemaService {
             }
             options.sort();
             return options;
+        } catch (Exception failure) {
+            throw BoardErrors.toAuraException(failure);
+        }
+    }
+
+    /**
+     * The picked users of a User filter in Team match mode (`usersAndTeam`) who have no role, so their Team is only
+     * themselves; the Filter widget names each in an inline notice. Returns those Ids exactly as supplied, in input
+     * order; users with a role, queues, malformed Ids, and users the viewer can't see are left out. At most
+     * `MAX_TEAM_NOTICE_USERS` Ids per call. Roles are read by `BoardTeamResolver` in system mode and never returned.
+     */
+    @AuraEnabled(cacheable=true)
+    public static List<String> findUsersWithoutRole(List<String> userIds, Integer refreshToken) {
+        try {
+            List<String> withoutRole = new List<String>();
+            if (userIds == null || userIds.isEmpty()) {
+                return withoutRole;
+            }
+            if (userIds.size() > MAX_TEAM_NOTICE_USERS) {
+                throw BoardErrors.error(
+                    BoardErrors.CONFIG_ERROR,
+                    'Too many users picked: at most ' + MAX_TEAM_NOTICE_USERS + '.',
+                    null,
+                    null
+                );
+            }
+            Set<Id> pickedUserIds = new Set<Id>();
+            for (String rawId : userIds) {
+                Id userId = BoardDescribe.toId(rawId);
+                if (userId != null && userId.getSObjectType() == User.SObjectType) {
+                    pickedUserIds.add(userId);
+                }
+            }
+            Set<Id> roleless = BoardTeamResolver.usersWithoutRole(pickedUserIds);
+            // Only users the viewer can see: the notice must not reveal that hidden users exist.
+            roleless = new Map<Id, User>([SELECT Id FROM User WHERE Id IN :roleless WITH USER_MODE]).keySet();
+            for (String rawId : userIds) {
+                Id userId = BoardDescribe.toId(rawId);
+                if (userId != null && roleless.contains(userId)) {
+                    withoutRole.add(rawId);
+                }
+            }
+            return withoutRole;
         } catch (Exception failure) {
             throw BoardErrors.toAuraException(failure);
         }
@@ -363,6 +441,18 @@ public with sharing class BoardSchemaService {
     // ---------------------------------------------------------------------------------------------------------
     // DTOs
     // ---------------------------------------------------------------------------------------------------------
+
+    public class FlowInfo {
+        @AuraEnabled
+        public String apiName;
+        @AuraEnabled
+        public String label;
+
+        FlowInfo(String apiName, String label) {
+            this.apiName = apiName;
+            this.label = String.isBlank(label) ? apiName : label;
+        }
+    }
 
     public class ObjectInfo implements Comparable {
         @AuraEnabled
@@ -524,6 +614,22 @@ Max distinct object types `resolveRecordLabels` queries (one SOQL each).
 #### Signature
 ```apex
 private static final MAX_LABEL_OBJECT_TYPES
+```
+
+#### Type
+Integer
+
+---
+
+### `MAX_TEAM_NOTICE_USERS`
+
+`TESTVISIBLE`
+
+Max picked users `findUsersWithoutRole` checks per call.
+
+#### Signature
+```apex
+private static final MAX_TEAM_NOTICE_USERS
 ```
 
 #### Type
@@ -698,6 +804,29 @@ public static Map<String,String> resolveRecordLabels(List<String> recordIds, Int
 
 ---
 
+### `getScreenFlows(refreshToken)`
+
+`AURAENABLED`
+
+Lists the org&#x27;s active Screen Flows the running user can see, sorted by label, for the Table Row action 
+editor&#x27;s flow picker. Autolaunched and other non-screen flow types are left out: a Row action opens its flow 
+on screen.
+
+#### Signature
+```apex
+public static List<FlowInfo> getScreenFlows(Integer refreshToken)
+```
+
+#### Parameters
+| Name | Type | Description |
+|------|------|-------------|
+| refreshToken | Integer |  |
+
+#### Return Type
+**List<FlowInfo>**
+
+---
+
 ### `searchUsersAndQueues(searchTerm, includeQueues, refreshToken)`
 
 `AURAENABLED`
@@ -719,6 +848,31 @@ public static List<UserQueueOption> searchUsersAndQueues(String searchTerm, Bool
 
 #### Return Type
 **List<UserQueueOption>**
+
+---
+
+### `findUsersWithoutRole(userIds, refreshToken)`
+
+`AURAENABLED`
+
+The picked users of a User filter in Team match mode ( `usersAndTeam` ) who have no role, so their Team is only 
+themselves; the Filter widget names each in an inline notice. Returns those Ids exactly as supplied, in input 
+order; users with a role, queues, malformed Ids, and users the viewer can&#x27;t see are left out. At most 
+ `MAX_TEAM_NOTICE_USERS` Ids per call. Roles are read by `BoardTeamResolver` in system mode and never returned.
+
+#### Signature
+```apex
+public static List<String> findUsersWithoutRole(List<String> userIds, Integer refreshToken)
+```
+
+#### Parameters
+| Name | Type | Description |
+|------|------|-------------|
+| userIds | List<String> |  |
+| refreshToken | Integer |  |
+
+#### Return Type
+**List<String>**
 
 ---
 
@@ -815,6 +969,49 @@ private static Integer compareByLabel(String label, String tieBreaker, String ot
 **Integer**
 
 ## Classes
+### FlowInfo Class
+
+#### Fields
+##### `apiName`
+
+`AURAENABLED`
+
+###### Signature
+```apex
+public apiName
+```
+
+###### Type
+String
+
+---
+
+##### `label`
+
+`AURAENABLED`
+
+###### Signature
+```apex
+public label
+```
+
+###### Type
+String
+
+#### Constructors
+##### `FlowInfo(apiName, label)`
+
+###### Signature
+```apex
+private FlowInfo(String apiName, String label)
+```
+
+###### Parameters
+| Name | Type | Description |
+|------|------|-------------|
+| apiName | String |  |
+| label | String |  |
+
 ### ObjectInfo Class
 
 **Implements**

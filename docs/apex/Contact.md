@@ -61,6 +61,13 @@
 `ContactSource`
 
 ---
+### CurrencyIsoCode
+
+**API Name**
+
+`CurrencyIsoCode`
+
+---
 ### Department
 
 **API Name**
